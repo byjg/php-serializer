@@ -210,7 +210,7 @@ Use a `parseAttributes()` callback to sanitize data:
 ```php
 // Receives ($attribute, $value, $keyName, $propertyName, $getterName)
 $sanitizeHandler = function ($attr, $value, $keyName, $target) {
-    // Remove internal IDs
+    // Blank internal IDs (the key stays, with null)
     if (str_starts_with($target, 'internal')) {
         return null;
     }

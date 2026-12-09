@@ -29,7 +29,7 @@ then ask for the output with `to…()`:
 ```php
 Serialize::from($user)->toJson();                 // object → JSON
 Serialize::fromJson($payload)->toYaml();          // JSON   → YAML
-Serialize::fromCsv($file)->toArray();             // CSV    → array
+Serialize::fromCsv($csv)->toArray();              // CSV    → array
 Serialize::fromXml($soapBody)->toJson();          // XML    → JSON
 Serialize::from($rows)
     ->withIgnoreProperties(['password'])

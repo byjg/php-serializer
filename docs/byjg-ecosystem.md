@@ -13,9 +13,8 @@ The Serializer is **built into several ByJG components** to handle data transfor
 | Component | How Serializer is Used | Documentation |
 |-----------|------------------------|---------------|
 | **MicroORM** | Provides the mapping between database rows and model objects | [View Docs](https://github.com/byjg/php-micro-orm) |
-| **AnyDataset** | Uses Serializer formatters (JsonFormatter, XmlFormatter) for output serialization | [View Docs](https://github.com/byjg/php-anydataset) |
-| **Cache Engine** | Serializes complex objects for storage and retrieval | [View Docs](https://github.com/byjg/php-cache-engine) |
-| **WebRequest** | Handles request/response body serialization | [View Docs](https://github.com/byjg/php-webrequest) |
+| **AnyDataset** | Converts a row that holds an object to an array | [View Docs](https://github.com/byjg/php-anydataset) |
+| **WebRequest** | Parses XML, YAML and CSV request bodies (`ServerRequest::parseBody()`) | [View Docs](https://github.com/byjg/php-webrequest) |
 | **REST Server** | Formats API responses automatically | [View Docs](https://opensource.byjg.com) |
 
 **Key Benefits:**
@@ -37,30 +36,16 @@ The Serializer provides the **mapping functionality** in MicroORM. When you defi
 
 ### AnyDataset
 
-AnyDataset uses the Serializer's **formatters** to provide output serialization. When you work with different data sources (databases, XML, JSON, CSV), AnyDataset leverages JsonFormatter, XmlFormatter, and other formatters to convert data between formats seamlessly.
-
-**Internal Usage:**
-- Provides FormatterInterface implementations for various output formats
-- Enables format conversion (CSV to JSON, JSON to XML, etc.)
-- Standardizes data structure transformation across all data sources
-
-### Cache Engine
-
-The Cache Engine uses the Serializer to **prepare complex objects for caching**. Before storing objects in cache backends (Redis, Memcached, Filesystem), the Serializer converts them to simple arrays that can be safely serialized and stored.
-
-**Internal Usage:**
-- Converts complex objects to cacheable array structures
-- Ensures consistent serialization format across different cache backends
-- Handles deserialization when retrieving cached data
+AnyDataset uses `Serialize` to read a row that holds an object (`RowObject`): its `toArray()` is
+`Serialize::from($entity)->toArray()`. AnyDataset's own output formatters (`JsonFormatter`,
+`XmlFormatter`) are in its namespace (`ByJG\AnyDataset\Core\Formatter`), not the Serializer's.
 
 ### WebRequest
 
-WebRequest integrates with the Serializer for **HTTP request and response body handling**. When making API calls or processing responses, the Serializer handles JSON/XML encoding and decoding automatically.
-
-**Internal Usage:**
-- Serializes request bodies to JSON or other formats
-- Deserializes API responses to PHP arrays or objects
-- Handles content-type negotiation and format detection
+WebRequest's `ServerRequest::parseBody()` reads the body of a request by its `Content-Type`. It uses
+the Serializer for three of them: XML (`Serialize::fromXml()`, without the root element), YAML
+(`Serialize::fromYaml()`) and CSV (`Serialize::fromCsv()`, a list of rows keyed by the header row).
+JSON is read with `json_decode()`. WebRequest does not use the Serializer to encode the bodies it sends.
 
 ### REST Server
 

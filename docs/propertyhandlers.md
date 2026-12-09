@@ -289,8 +289,7 @@ ObjectCopy::copy($source, $target, $mapper);
 
 // Result:
 // $target->userId = 1;
-// $target->name = 'John';
-// $target->email = 'john@example.com';
+// 'name' and 'email' are not copied: Target has no property with those names
 ```
 
 #### With Value Transformation
@@ -402,7 +401,7 @@ $valueHandler = function ($propertyName, $targetName, $value, $instance = null) 
 
 ### 4. $instance (optional)
 
-The complete source object instance. Use this to access other properties when computing values.
+The complete source object instance (the array itself, for an array source). Use this to access other properties when computing values.
 
 ```php
 $valueHandler = function ($propertyName, $targetName, $value, $instance = null) {
@@ -488,6 +487,7 @@ Handle JSON strings in properties:
 namespace MyApp\PropertyHandlers;
 
 use ByJG\Serializer\PropertyHandler\DirectTransform;
+use Closure;
 
 class JsonPropertyHandler extends DirectTransform
 {
@@ -546,6 +546,7 @@ Enforce type coercion based on target property types:
 namespace MyApp\PropertyHandlers;
 
 use ByJG\Serializer\PropertyHandler\DirectTransform;
+use Closure;
 use ReflectionClass;
 use ReflectionProperty;
 

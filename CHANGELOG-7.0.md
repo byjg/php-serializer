@@ -1,13 +1,10 @@
 # Changelog - Version 7.0
 
-> **Status: in development.** This document tracks changes landing on the `7.0` branch.
-> Nothing here is released yet, and the contents may still change.
-
 ## Overview
 
 Version 7.0 starts as a performance-focused release. `ObjectCopy` gains a direct copy path
 for its most common usage, and the property handlers were simplified. Backed enums are now supported,
-and are serialized as their value (the one breaking change). The PHP requirement is now `>=8.3 <8.7` (see Requirements below).
+and are serialized as their value (see Breaking Changes). The PHP requirement is now `>=8.3 <8.7` (see Requirements below).
 
 ## New Features
 
@@ -175,7 +172,7 @@ These are all `private`/internal to `final class ObjectCopy`, so they are not pa
 - `Serialize::fromCsv()` with a header row dropped a value silently when a record had more fields than
   the header, and left a key out when it had fewer (`"name,age\nJane"` gave `['name' => 'Jane']`). A
   record must have as many fields as the header (RFC 4180): otherwise it throws
-  `ByJG\Serializer\Exception\InvalidArgumentException` ("Invalid CSV: record 2 has 1 fields, the header has 2").
+  `ByJG\Serializer\Exception\InvalidArgumentException` ("Invalid CSV: record 1 has 1 fields, the header has 2").
 - `toXml()` of a list with a single array or object (`[['name' => 'John']]`) threw a `TypeError`:
   the formatter returned the item instead of XML. It is now written as a list, like a longer one:
   `<root><item><name>John</name></item></root>`. A list with a single scalar is still its text.
@@ -244,7 +241,11 @@ If you read a backed enum from `Serialize` output as `['value']` (or as the enum
 first level), read the value directly. If you copy an array holding a backed enum into a
 `stdClass`, an array or a `string|Enum` property and expect the enum object, call
 `Status::from()` on the copied value. If you extend `Serialize` and read `$this->model`, or call
-`Serialize::from(model: ...)`, use `$value` instead. Otherwise no action is required. Existing code using `ObjectCopy`, `ObjectCopyTrait`,
+`Serialize::from(model: ...)`, use `$value` instead. If `toXml()` gets a key named `@attributes` or
+`@value`, or a prefixed key (`dc:title`), see Breaking Changes. If `fromJson()` or `fromYaml()` may get
+a scalar or invalid content, catch `TypeError` / `JsonException` there. If a CSV may have records with
+more or fewer fields than the header, `fromCsv()` now throws, and `withOnlyProperties()` now keeps the
+whole value of a property it keeps (see Bug Fixes). Otherwise no action is required. Existing code using `ObjectCopy`, `ObjectCopyTrait`,
 `BaseModel`, `Serialize`, and the property handlers continues to work unchanged.
 
 For the 6.x migration guide, see [CHANGELOG-6.0.md](CHANGELOG-6.0.md).
