@@ -156,7 +156,7 @@ The `valueHandler` closure receives:
 - `$propertyName`: The original property name from the source object
 - `$targetName`: The mapped property name for the target (after applying the name mapping)
 - `$value`: The value from the source object
-- `$instance`: The complete source object instance (optional)
+- `$instance`: The complete source object instance, or the array for an array source (optional)
 
 Example with date formatting:
 ```php

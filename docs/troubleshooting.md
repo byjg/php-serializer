@@ -335,18 +335,16 @@ $company->owner = $user;  // Circular reference
 $json = Serialize::from($user)->toJson();
 ```
 
-**Solution:** Break the cycle:
+**Solution:** Break the cycle by ignoring the circular property:
 
 ```php
-$json = Serialize::from($user)
-    ->withStopAtFirstLevel()
-    ->toJson();
-
-// Or ignore the circular property
 $json = Serialize::from($user)
     ->withIgnoreProperties(['company'])
     ->toJson();
 ```
+
+`withStopAtFirstLevel()` does not help with `toJson()`: it keeps `company` as an object, and
+`json_encode()` fails on the cycle (`toJson()` returns `false`).
 
 **3. Resource types**
 
@@ -434,7 +432,7 @@ $data = [
 ];
 
 $csv = Serialize::from($data)->toCsv();
-// 'city' column missing because first row doesn't have it
+// The header has no 'city' because the first row doesn't have it, but Jane's line still has 3 values
 ```
 
 **Solution:** Ensure all rows have the same keys:

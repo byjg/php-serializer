@@ -91,11 +91,10 @@ echo $formatter->process($data);
 
 // Output:
 // <?xml version="1.0"?>
-// <root>
-//   <name>John Doe</name>
-//   <email>john@example.com</email>
-// </root>
+// <root><name>John Doe</name><email>john@example.com</email></root>
 ```
+
+The XML is written on one line, without indentation, after the `<?xml version="1.0"?>` line.
 
 #### Configuration Methods
 
@@ -110,10 +109,7 @@ $xml = (new XmlFormatter())
 
 // Output:
 // <?xml version="1.0"?>
-// <user>
-//   <name>John Doe</name>
-//   <email>john@example.com</email>
-// </user>
+// <user><name>John Doe</name><email>john@example.com</email></user>
 ```
 
 **2. withListElement(string $listElement): XmlFormatter**
@@ -133,16 +129,7 @@ $xml = (new XmlFormatter())
 
 // Output:
 // <?xml version="1.0"?>
-// <users>
-//   <user>
-//     <name>John</name>
-//     <age>30</age>
-//   </user>
-//   <user>
-//     <name>Jane</name>
-//     <age>25</age>
-//   </user>
-// </users>
+// <users><user><name>John</name><age>30</age></user><user><name>Jane</name><age>25</age></user></users>
 ```
 
 **3. withListElementSuffix(): XmlFormatter**
@@ -158,16 +145,7 @@ $xml = (new XmlFormatter())
 
 // Output:
 // <?xml version="1.0"?>
-// <users>
-//   <user0>
-//     <name>John</name>
-//     <age>30</age>
-//   </user0>
-//   <user1>
-//     <name>Jane</name>
-//     <age>25</age>
-//   </user1>
-// </users>
+// <users><user0><name>John</name><age>30</age></user0><user1><name>Jane</name><age>25</age></user1></users>
 ```
 
 #### Attributes and text
@@ -260,7 +238,7 @@ $formatter = new YamlFormatter();
 echo $formatter->process($data);
 
 // Output:
-// name: John Doe
+// name: 'John Doe'
 // email: john@example.com
 // roles:
 //   - admin

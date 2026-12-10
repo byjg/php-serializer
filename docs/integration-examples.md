@@ -293,6 +293,7 @@ class ApiClient {
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use ByJG\Serializer\Serialize;
+use ByJG\Serializer\ObjectCopy;
 
 class UserApiHandler {
     // JSON response helper
@@ -585,6 +586,7 @@ class ConfigCache {
 use GraphQL\Type\Definition\ObjectType;
 use GraphQL\Type\Definition\Type;
 use ByJG\Serializer\Serialize;
+use ByJG\Serializer\ObjectCopy;
 
 class UserType extends ObjectType {
     public function __construct() {
